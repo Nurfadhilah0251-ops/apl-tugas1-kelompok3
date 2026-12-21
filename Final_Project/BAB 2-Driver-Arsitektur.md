@@ -1,6 +1,7 @@
 2.1 Kebutuhan fungsional utama (Primary Functionality)
 
 Tabel 2.1 Kebutuhan fungsional utama (signifikan secara arsitektur)
+
 |  ID | Use Case | Deskripsi | Alasan Arsitektural |
 | :------| :--------------------| :-------------------------|
 | UC-01 | Membuat dan mengatur penugasan | Dosen membuat tugas, bobot, instruksi, dan tenggat per kelas; data kelas diambil dari SPADA. | Membutuhkan integrasi dengan data kelas SPADA tanpa mengubah skema (CON-01); tenggat adalah aturan yang berubah (QA-04) dan harus diaudit (QA-03). |
