@@ -88,6 +88,7 @@ Kartu skenario mengikuti enam bagian skenario kualitas [4]. Setiap skenario puny
 
 <img width="910" height="472" alt="image" src="https://github.com/user-attachments/assets/1448aac4-8d57-4b26-be6f-f4e5831f8e3d" />
 
+
 2.2.1 Prioritas utility tree
 
 Tabel 2.7 Prioritas skenario pada utility tree (Penting, Sulit)
