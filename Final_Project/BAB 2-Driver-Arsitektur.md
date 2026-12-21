@@ -10,6 +10,7 @@ Tabel 2.1 Kebutuhan fungsional utama (signifikan secara arsitektur)
 | **UC-05** | Memantau status dan notifikasi | Mahasiswa melihat status pengumpulan dan menerima email konfirmasi dan pengingat. | Berangkat dari ketidakpastian status unggah (W-03); membutuhkan model status dan event notifikasi (CRN-05). |
 
 
+
 2.2 Skenario atribut kualitas dan utility tree
 
 ID skenario: QA-01   |   Atribut: Performance Efficiency (ISO/IEC 25010 [3]: time behaviour, capacity)   |   Sumber target/asumsi: Target kelompok (UTS B2/U2); 500 pengguna dan batas 3 detik adalah asumsi desain, bukan hasil ukur. Batas diperjelas menjadi waktu sisi server persentil ke-95; target 0% galat UTS diganti galat sisi server ≤ 0,5% karena 0% tidak dapat dibuktikan.
