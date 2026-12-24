@@ -12,3 +12,24 @@ Saat berkas diunggah, Submission Service memvalidasi tenggat dan ukuran, menyimp
 
 **4.1.2 Gambar arsitektur perangkat lunak**
 
+
+![Arsitektur](<../diagram/gambar4.2.png>)
+
+*Gambar 4.2 Arsitektur perangkat lunak (layered dan event-driven) QA-01, QA-02, QA-03 Aliran permintaan dari antarmuka sampai data; jalur asinkron ditandai kotak kuning.*
+
+**4.1.3 Pemetaan views**
+
+
+| View        | Diagram / nomor gambar                                     | Driver / uraian                                                              |
+|-------------|------------------------------------------------------------|------------------------------------------------------------------------------|
+| Logical     | Gambar 4.2 (arsitektur), Gambar 4.4 (class)                | Struktur fungsional dan entitas domain: tugas, pengumpulan, penilaian, audit |
+| Development | Gambar 4.5 (component), Gambar 4.6 (package)               | Pengorganisasian modul dan lapisan; mendukung QA-03                          |
+| Process     | Gambar 4.7 (sequence), 4.8 (activity), 4.9 (state machine) | Perilaku runtime, alur asinkron, dan status pengumpulan; mendukung QA-01     |
+| Physical    | Gambar 4.10 (deployment)                                   | Pemetaan komponen ke node dan penyimpanan cloud; mendukung QA-01 dan CON-01  |
+| +1 Scenario | Gambar 4.1 (konteks), Gambar 4.3 (use case)                | UC-01 sampai UC-07 dan QA-01 sampai QA-03 sebagai skenario penggerak         |
+
+**4.1 Representasi diagram**
+
+
+
+
