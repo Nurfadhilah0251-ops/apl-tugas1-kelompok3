@@ -77,8 +77,14 @@ Saat berkas diunggah, Submission Service memvalidasi tenggat dan ukuran, menyimp
  **4.1.10 State machine diagram**
 
 
- ![Machine Diagram](../diagram/
+ ![Machine Diagram](../diagram/gambar4.9.png)
 
  *Gambar 4.9 State machine diagram: status pengumpulan tugas   •   UC-02, UC-03, UC-04   •   Pengumpulan ditolak bila terlambat atau melebihi 25 MB; kegagalan berulang dipindah ke dead-letter queue (Perlu tinjauan).*
 
+**4.1.11 Deployment diagram**
 
+
+![Deployment Diagram](../diagram/
+
+*Gambar 4.10 Deployment diagram   •   QA-01, CON-01, ADR-001   •   Lima node sesuai struktur alokasi: klien, server aplikasi, server pemrosesan, server basis data, object storage.*
+ 
