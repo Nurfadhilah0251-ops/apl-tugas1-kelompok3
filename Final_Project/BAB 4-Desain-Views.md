@@ -124,7 +124,13 @@ Saat berkas diunggah, Submission Service memvalidasi tenggat dan ukuran, menyimp
 **Diagram kelas pola desain 2**
 
 
-![Pola 2](../diagram/gambar
+![Pola 2](../diagram/gambar4.14.png)
 
 *Gambar 4.14 Diagram kelas pola desain 2: Strategy   •   QA-03   •   Aturan nilai akhir dapat diganti tanpa mengubah PenilaianService; contoh bobot dari Wawancara 2 (30/20/20/30).*
 
+**Diagram kelas pola desain 3**
+
+
+![Pola 2](../diagram/gambar
+
+*Gambar 4.15 Diagram kelas pola desain 3: Adapter   •   CON-01, ADR-001   •   SubmissionService bergantung pada antarmuka; basis data SPADA dan object storage dibungkus adapter.*
