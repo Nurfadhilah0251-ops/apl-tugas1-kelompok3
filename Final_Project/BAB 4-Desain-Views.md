@@ -110,6 +110,13 @@ Saat berkas diunggah, Submission Service memvalidasi tenggat dan ukuran, menyimp
 **Diagram pola arsitektur terpilih**
 
 
-![Diagram Pola](../diagram/gambar
+![Diagram Pola](../diagram/gambar4.12.png)
 
 *Gambar 4.12 Pola arsitektur terpilih: Event-Driven   •   Sumber: U4, A5 (ADR-002)   •   Producer tidak mengenal consumer; kegagalan berulang masuk dead-letter queue; driver QA-01.*
+
+**Diagram kelas pola desain 1**
+
+
+![Pola 1](../diagram/gambar
+
+*Gambar 4.13 Diagram kelas pola desain 1: Observer (publish-subscribe)   •   QA-01, QA-03   •   SubmissionService hanya mengenal EventPublisher; handler baru dapat ditambah tanpa mengubahnya.*
