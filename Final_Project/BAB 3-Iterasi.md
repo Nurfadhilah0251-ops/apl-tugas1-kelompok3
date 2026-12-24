@@ -113,6 +113,69 @@ Antrean dan penyimpanan terpisah menyelesaikan akar masalahnya: pekerjaan berat 
 **Sketsa hasil iterasi**
 
 
-![Hasil Iterasi](../diagram/gambar
+![Hasil Iterasi](../diagram/gambar3.2.png)
 
 *Gambar 3.2 Sketsa Iterasi 2: alur unggah asinkron   •   QA-01, CON-02, CON-06   •   Langkah 1 sampai 6 berjalan sinkron dan ringan; langkah 7 sampai 9 berjalan di latar belakang.*
+
+| Keputusan / lokasi                        | Driver        | Rasional / asumsi                                                | ID ADR                     |
+|-------------------------------------------|---------------|------------------------------------------------------------------|----------------------------|
+| Pemeriksaan kemiripan lewat message queue | QA-01         | Menjaga antarmuka responsif; status Dalam Antrean ditampilkan    | ADR-002                    |
+| Berkas disimpan di Cloud Object Storage   | QA-01, CON-02 | Basis data tidak terbebani; kapasitas dapat tumbuh tiap semester | ADR-001                    |
+| Load balancing dan caching data referensi | QA-01, CON-06 | Mengurangi beban; asumsi data referensi jarang berubah           | Catatan desain (belum ADR) |
+
+**Langkah 7. Analisis dan tinjauan**
+| Driver | Status                             | Bukti / alasan                                                                  | Risiko / tindak lanjut                                                                                    |
+|--------|------------------------------------|---------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------|
+| QA-01  | Terpenuhi pada desain, belum diuji | Jalur unggah hanya validasi, simpan, catat, dan publikasi; proses berat dipisah | Risiko antrean menumpuk atau broker berhenti; tindak lanjut: uji beban 500 permintaan, pemantauan antrean |
+| CON-02 | Terpenuhi                          | Ukuran divalidasi di gateway dan layanan; berkas di Object Storage              | Berkas sementara perlu dibersihkan otomatis (risiko U6)                                                   |
+| QA-02  | Belum ditangani                    | Akses berkas dan nilai belum dikendalikan pada iterasi ini                      | Dilanjutkan pada Iterasi 3                                                                                |
+
+**Kesimpulan iterasi.** Jalur unggah sudah dipisah dari pekerjaan berat. Iterasi 3 melanjutkan dengan QA-02: kontrol akses pada API Gateway, audit terpisah, dan akses berkas yang terlindungi.
+
+**3.4 Catatan iterasi 3**
+
+Disusun Desember 2026 (dasar: UTS Oktober 2026)   |   Rujukan hasil iterasi sebelumnya: Iterasi 1 dan Iterasi 2
+
+**Langkah 2. Tujuan iterasi dan driver terpilih**
+| Aspek                          | Isian                                                                                                                                                                                                                                    |
+|--------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Tujuan iterasi                 | Melindungi kerahasiaan berkas dan nilai, menjamin keutuhan data, dan menyediakan jejak audit yang tidak dapat dimanipulasi.                                                                                                              |
+| ID driver dan alasan pemilihan | QA-02 (berkas dan nilai adalah produk akademik), CON-05 (hak akses berbasis peran), UC-04 dan UC-06 (penilaian dan autentikasi). Dikerjakan setelah Iterasi 2 karena titik kontrolnya bergantung pada alur unggah yang sudah ditetapkan. |
+
+**Langkah 3. Elemen yang disempurnakan**
+| Elemen                                 | Kondisi awal / alasan dipilih                                                                            |
+|----------------------------------------|----------------------------------------------------------------------------------------------------------|
+| API Gateway                            | Belum memiliki autentikasi dan otorisasi yang eksplisit pada setiap permintaan.                          |
+| Akses unduh berkas pada Object Storage | Tautan langsung yang permanen dapat dibagikan atau ditebak pihak tidak berwenang.                        |
+| Pencatatan aktivitas (Modul Audit)     | Perubahan nilai dan pengumpulan perlu direkam terpisah dari logika bisnis agar tidak dapat dimanipulasi. |
+
+**Langkah 4. Konsep desain dan alternatif**
+| Driver                | Alternatif                                                         | Kelebihan                            | Kekurangan                                                          | Pilihan           |
+|-----------------------|--------------------------------------------------------------------|--------------------------------------|---------------------------------------------------------------------|-------------------|
+| QA-02 (autentikasi)   | Sesi di sisi server                                                | Sederhana                            | Menyimpan status di server; sulit diskalakan di balik load balancer | Tidak             |
+| QA-02 (autentikasi)   | Token JWT tanpa status                                             | Skalabel; cocok dengan load balancer | Token harus dilindungi, berumur pendek, dan dapat dicabut           | Dipilih (ADR-004) |
+| QA-02 (otorisasi)     | Pemeriksaan peran hanya di antarmuka                               | Mudah                                | Dapat dilewati dengan manipulasi URL                                | Tidak             |
+| QA-02 (otorisasi)     | RBAC di Gateway dan layanan pada setiap permintaan                 | Tidak dapat dilewati; terpusat       | Menambah overhead pemeriksaan kecil                                 | Dipilih (ADR-004) |
+| QA-02 (berkas, audit) | URL permanen dan log audit satu basis dengan logika bisnis         | Sederhana                            | Rawan dibagikan; log dapat ikut berubah                             | Tidak             |
+| QA-02 (berkas, audit) | Signed URL berumur pendek dan Audit Service terpisah (append-only) | Akses terkendali; jejak tahan-ubah   | Konfigurasi tambahan                                                | Dipilih (ADR-004) |
+
+Keamanan didahulukan pada modul nilai dan penyimpanan berkas, sedangkan antarmuka unggah harian tetap ringan (analisis trade-off B5). Overhead verifikasi token pada setiap permintaan diterima sebagai harga keamanan dan akan diukur pada uji beban. Asumsi: autentikasi memakai akun SPADA yang sudah ada, dan token diterbitkan oleh layanan login SPADA atau gateway.
+
+**3.4 Catatan iterasi 3 (lanjutan)**
+
+**Langkah 5. Instans elemen, tanggung jawab dan antarmuka**
+| Elemen                      | Tanggung jawab                                                                         | Antarmuka / kontrak                 |
+|-----------------------------|----------------------------------------------------------------------------------------|-------------------------------------|
+| API Gateway                 | Memverifikasi JWT, menerapkan RBAC, membatasi laju permintaan                          | Header Bearer; respons 401 atau 403 |
+| Audit Service               | Mencatat aktor, aksi, objek, dan waktu secara append-only, terpisah dari logika bisnis | ILog(aktor, aksi, objek, waktu)     |
+| Penilaian Service           | Menyimpan nilai, mengunci nilai final, mengubah nilai hanya dengan alasan tercatat     | REST IPenilaian                     |
+| Object Storage (signed URL) | Melayani unduhan sah lewat tautan berumur pendek                                       | urlUnduh(kunci, masaBerlaku)        |
+
+**Langkah 6. Sketsa view dan keputusan desain**
+
+**Sketsa hasil iterasi**
+
+
+![Sketsa Hasil](../diagram/gambar
+
+*Gambar 3.3 Sketsa Iterasi 3: kontrol akses dan audit   •   QA-02, CON-05   •   Setiap permintaan melewati verifikasi token dan RBAC; penolakan dan perubahan dicatat pada Audit Service.*
