@@ -103,6 +103,13 @@ Saat berkas diunggah, Submission Service memvalidasi tenggat dan ukuran, menyimp
 **Diagram gaya arsitektur terpilih**
 
 
-![Gaya Arsitektur](../diagram/gambar
+![Gaya Arsitektur](../diagram/gambar4.11.png)
 
 *Gambar 4.11 Gaya arsitektur terpilih: Layered   •   Sumber: U4, B3   •   Panah menunjukkan arah ketergantungan yang diizinkan; driver QA-03 dan CRN-01.*
+
+**Diagram pola arsitektur terpilih**
+
+
+![Diagram Pola](../diagram/gambar
+
+*Gambar 4.12 Pola arsitektur terpilih: Event-Driven   •   Sumber: U4, A5 (ADR-002)   •   Producer tidak mengenal consumer; kegagalan berulang masuk dead-letter queue; driver QA-01.*
