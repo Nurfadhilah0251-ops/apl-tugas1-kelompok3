@@ -49,4 +49,6 @@ Layered modular dipilih karena cukup untuk memisahkan tampilan, logika bisnis, d
 
 **Sketsa hasil iterasi**
 
-![Hasil Iterasi](../diagram/gambar
+![Hasil Iterasi](../diagram/gambar3.1)
+
+*Gambar 3.1 Sketsa Iterasi 1: dekomposisi layered modular   •   CRN-01, CON-01, QA-03   •   Tiga lapis atas berisi modul dengan tanggung jawab tunggal; data SPADA hanya diakses lewat Repositori Data.*
