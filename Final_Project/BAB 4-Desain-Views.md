@@ -47,4 +47,13 @@ Saat berkas diunggah, Submission Service memvalidasi tenggat dan ukuran, menyimp
 **4.1.6 Component diagram**
 
 
+![Component Diagram](../diagram/gambar4.5.png)
+
+*Gambar 4.5 Component diagram   •   QA-01, QA-02, CON-01   •   Komponen runtime dan antarmuka; sesuai struktur komponen dan konektor kelompok.*
+
+**4.1.7 Package diagram**
+
+
+![Package Diagram](..
+
 
