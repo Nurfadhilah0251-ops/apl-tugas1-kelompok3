@@ -117,6 +117,14 @@ Saat berkas diunggah, Submission Service memvalidasi tenggat dan ukuran, menyimp
 **Diagram kelas pola desain 1**
 
 
-![Pola 1](../diagram/gambar
+![Pola 1](../diagram/gambar4.13.png)
 
 *Gambar 4.13 Diagram kelas pola desain 1: Observer (publish-subscribe)   •   QA-01, QA-03   •   SubmissionService hanya mengenal EventPublisher; handler baru dapat ditambah tanpa mengubahnya.*
+
+**Diagram kelas pola desain 2**
+
+
+![Pola 2](../diagram/gambar
+
+*Gambar 4.14 Diagram kelas pola desain 2: Strategy   •   QA-03   •   Aturan nilai akhir dapat diganti tanpa mengubah PenilaianService; contoh bobot dari Wawancara 2 (30/20/20/30).*
+
