@@ -63,10 +63,16 @@ Saat berkas diunggah, Submission Service memvalidasi tenggat dan ukuran, menyimp
 **4.1.8 Sequence diagram**
 
 
-![Sequence Diagram](../diagram
+![Sequence Diagram](../diagram/gambar4.7.png)
 
 *Gambar 4.7 Sequence diagram: pengumpulan tugas hingga hasil kemiripan   •   QA-01, QA-02, UC-02, UC-03   •   Konfirmasi ke mahasiswa (langkah 10) terjadi sebelum pemeriksaan kemiripan selesai.*
 
+**4.1.9 Activity diagram**
+
+
+![Activity Diagram](../diagram/gambar
+
+*Gambar 4.8 Activity diagram: unggah berkas tugas   •   QA-01, CON-02, QA-02   •   Tiga pemeriksaan (token dan peran, tenggat, ukuran) sebelum berkas disimpan.*
 
  
 
