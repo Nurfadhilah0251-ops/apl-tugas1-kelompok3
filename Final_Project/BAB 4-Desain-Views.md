@@ -84,7 +84,25 @@ Saat berkas diunggah, Submission Service memvalidasi tenggat dan ukuran, menyimp
 **4.1.11 Deployment diagram**
 
 
-![Deployment Diagram](../diagram/
+![Deployment Diagram](../diagram/gambar4.10.png)
 
 *Gambar 4.10 Deployment diagram   •   QA-01, CON-01, ADR-001   •   Lima node sesuai struktur alokasi: klien, server aplikasi, server pemrosesan, server basis data, object storage.*
  
+**Gaya, pola, komponen & cloud**
+
+**4.2 Gaya arsitektur dan pola desain terpilih**
+
+| Tingkat         | Pilihan                                         | Elemen                                                                 | Driver / alasan / konsekuensi                                                                                                              |
+|-----------------|-------------------------------------------------|------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
+| Gaya arsitektur | Layered (berlapis)                              | Presentation, Business Logic, Data Access, Data                        | QA-03, CRN-01. Tanggung jawab jelas dan perubahan terlokalisasi. Konsekuensi: pemanggilan lintas lapis menambah latensi kecil.             |
+| Pola arsitektur | Event-Driven (message queue, publish-subscribe) | Submission Service, Message Queue, Similarity/Notifikasi/Audit handler | QA-01, ADR-002. Proses berat tidak menghambat unggah. Konsekuensi: konsistensi akhir, perlu pemantauan antrean dan penanganan event gagal. |
+| Pola desain 1   | Observer (publish-subscribe)                    | EventPublisher, EventHandler, MessageQueueBroker                       | QA-01, QA-03. Konsumen baru (misalnya notifikasi) ditambahkan tanpa mengubah Submission Service.                                           |
+| Pola desain 2   | Strategy                                        | AturanPenilaian, BobotKomposit, RubrikTugas                            | QA-03. Rubrik atau bobot baru ditambahkan sebagai kelas baru; PenilaianService tidak berubah.                                              |
+| Pola desain 3   | Adapter                                         | DataGateway, FileStorage, SpadaDbAdapter, ObjectStorageAdapter         | CON-01, ADR-001. Perubahan skema SPADA atau penyedia penyimpanan cukup diserap adapter.                                                    |
+
+**Diagram gaya arsitektur terpilih**
+
+
+![Gaya Arsitektur](../diagram/gambar
+
+*Gambar 4.11 Gaya arsitektur terpilih: Layered   •   Sumber: U4, B3   •   Panah menunjukkan arah ketergantungan yang diizinkan; driver QA-03 dan CRN-01.*
