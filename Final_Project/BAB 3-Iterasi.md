@@ -176,6 +176,21 @@ Keamanan didahulukan pada modul nilai dan penyimpanan berkas, sedangkan antarmuk
 **Sketsa hasil iterasi**
 
 
-![Sketsa Hasil](../diagram/gambar
+![Sketsa Hasil](../diagram/gambar3.3.png)
 
 *Gambar 3.3 Sketsa Iterasi 3: kontrol akses dan audit   •   QA-02, CON-05   •   Setiap permintaan melewati verifikasi token dan RBAC; penolakan dan perubahan dicatat pada Audit Service.*
+
+| Keputusan / lokasi                           | Driver        | Rasional / asumsi                                         | ID ADR  |
+|----------------------------------------------|---------------|-----------------------------------------------------------|---------|
+| JWT dan RBAC pada API Gateway                | QA-02, CON-05 | Kontrol terpusat dan tidak dapat dilewati lewat antarmuka | ADR-004 |
+| Audit Logging Service terpisah (append-only) | QA-02, ASR-2  | Jejak tidak ikut berubah bersama data bisnis              | ADR-004 |
+| Signed URL berumur pendek untuk unduhan      | QA-02         | Mencegah tautan permanen dibagikan                        | ADR-004 |
+
+**Langkah 7. Analisis dan tinjauan**
+| Driver | Status                             | Bukti / alasan                                                                          | Risiko / tindak lanjut                                                               |
+|--------|------------------------------------|-----------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|
+| QA-02  | Terpenuhi pada desain, belum diuji | Titik kontrol tunggal di Gateway; audit terpisah; tautan berkas terkendali              | Risiko salah konfigurasi izin; tindak lanjut: penetration testing dasar dan uji RBAC |
+| QA-01  | Tetap terpenuhi pada desain        | Verifikasi token menambah overhead kecil dan diterima (trade-off B5)                    | Ukur dampaknya pada uji beban Iterasi 2                                              |
+| QA-03  | Tetap terpenuhi                    | Audit dan kontrol akses berada pada elemen sendiri sehingga tidak mengubah modul bisnis | Pantau keterikatan saat implementasi                                                 |
+
+**Kesimpulan iterasi.** Ketiga driver utama sudah tertangani pada tingkat desain. Elemen yang tersisa adalah verifikasi lewat pengujian aktual (uji beban, penetration testing, uji skenario perubahan) yang belum dilakukan.
