@@ -30,6 +30,15 @@ Saat berkas diunggah, Submission Service memvalidasi tenggat dan ukuran, menyimp
 
 **4.1 Representasi diagram**
 
+**4.1.4 Use case diagram**
+
+
+![Representasi Diagram](../diagram/gambar4.3.png)
+
+*Gambar 4.3 Use case diagram   •   UC-01 sampai UC-07   •   Pengguna dan tujuh use case; UC-03 memperluas UC-02.*
+
+**4.1.5 Class diagram**
+
 
 
 
