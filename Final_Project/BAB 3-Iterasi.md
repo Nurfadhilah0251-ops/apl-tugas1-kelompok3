@@ -1,1 +1,52 @@
+**3.1 Peta iterasi**
+| Iterasi | Tujuan                                                         | Driver                              | Elemen                                                                 | Materi / keluaran                                                |
+|---------|----------------------------------------------------------------|-------------------------------------|------------------------------------------------------------------------|------------------------------------------------------------------|
+| 1       | Menetapkan struktur dasar dan batas tanggung jawab modul       | CRN-01, CON-01, QA-03               | Sistem Layanan Tugas secara keseluruhan; antarmuka ke basis data SPADA | Gaya Layered modular, 7 modul, adapter data; ADR-003; Gambar 3.1 |
+| 2       | Menjamin kinerja saat beban puncak dan penanganan berkas besar | QA-01, UC-02, UC-03, CON-02, CON-06 | Modul Pengunggahan, Message Queue, Similarity Worker, Object Storage   | ADR-001, ADR-002; Gambar 3.2                                     |
+| 3       | Menjamin keamanan, integritas, dan jejak audit                 | QA-02, CON-05, UC-04, UC-06         | API Gateway, RBAC, Audit Service, akses berkas dengan signed URL       | ADR-004; Gambar 3.3                                              |
 
+**3.2 Catatan iterasi 1**
+
+Disusun Desember 2026 (dasar: UTS Oktober 2026)   |   Rujukan hasil iterasi sebelumnya: tidak ada (iterasi pertama)
+
+**Langkah 2. Tujuan iterasi dan driver terpilih**
+| Aspek                          | Isian                                                                                                                                                                                                                                                                                      |
+|--------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Tujuan iterasi                 | Menetapkan struktur dasar Layanan Tugas dan batas tanggung jawab tiap modul, sehingga perubahan aturan tidak merambat ke modul lain dan layanan dapat terhubung dengan SPADA yang sudah berjalan.                                                                                          |
+| ID driver dan alasan pemilihan | CRN-01 (struktur awal harus ada sebelum elemen lain dapat disempurnakan); CON-01 (integrasi tanpa ubah skema memengaruhi lapisan data); QA-03 (Maintainability, kurang dari 2 hari kerja). Ketiganya dipilih lebih dulu karena keputusan strukturnya memengaruhi semua iterasi berikutnya. |
+
+**Langkah 3. Elemen yang disempurnakan**
+| Elemen                              | Kondisi awal / alasan dipilih                                                                                                                               |
+|-------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Sistem Layanan Tugas (keseluruhan)  | Belum ada dekomposisi. Modul baru ini menempel pada SPADA UMI-Kalam yang sudah berjalan, sehingga perlu dipecah menjadi elemen dengan tanggung jawab jelas. |
+| Antarmuka ke basis data pusat SPADA | Skema inti dikelola universitas dan tidak boleh diubah, sehingga akses data perlu dibungkus lapisan khusus.                                                 |
+
+**Langkah 4. Konsep desain dan alternatif**
+| Driver        | Alternatif                                                 | Kelebihan                                                                | Kekurangan                                                              | Pilihan           |
+|---------------|------------------------------------------------------------|--------------------------------------------------------------------------|-------------------------------------------------------------------------|-------------------|
+| QA-03, CRN-01 | Monolit satu lapis                                         | Sederhana dan cepat dibuat                                               | Perubahan aturan merambat; sulit diuji terpisah                         | Tidak             |
+| QA-03, CRN-01 | Layered modular (4 lapis, 7 modul)                         | Tanggung jawab jelas, keterikatan rendah, cocok untuk tim kecil dan PDTI | Pemanggilan lintas lapis menambah sedikit latensi                       | Dipilih (ADR-003) |
+| QA-03         | Microservices penuh                                        | Penerapan dan skala independen                                           | Kompleksitas operasi tinggi; melebihi kebutuhan dan kapasitas pengelola | Tidak             |
+| CON-01        | Akses langsung ke tabel SPADA vs adapter (Repositori Data) | Langsung: cepat dibuat. Adapter: terisolasi dari perubahan skema         | Adapter: ada kode tambahan                                              | Adapter dipilih   |
+
+Layered modular dipilih karena cukup untuk memisahkan tampilan, logika bisnis, dan akses data tanpa biaya operasional microservices. Asumsi: tim pengembang berukuran kecil dan modul dijalankan sebagai satu aplikasi dengan pemisahan logis. Dampak ke driver lain: pemanggilan lintas lapis menambah latensi kecil yang harus diukur pada QA-01; pemisahan lapis memudahkan QA-02 karena kontrol akses dapat dipasang pada satu titik masuk (Gateway).
+
+ **3.2 Catatan iterasi 1 (lanjutan)**
+ 
+**Langkah 5. Instans elemen, tanggung jawab dan antarmuka**
+| Elemen                  | Tanggung jawab                                                         | Antarmuka / kontrak             |
+|-------------------------|------------------------------------------------------------------------|---------------------------------|
+| Lapisan Presentasi      | Antarmuka web dosen, mahasiswa, staf akademik dan admin                | HTTPS/REST ke API Gateway       |
+| Modul Tugas (+ tenggat) | Membuat tugas, mengatur tenggat per kelas, penjadwalan otomatis        | ITugas, IDeadline               |
+| Modul Pengunggahan      | Memvalidasi tenggat dan ukuran, menyimpan berkas, mencatat pengumpulan | IPengumpulan                    |
+| Modul Similarity        | Memeriksa kemiripan dan menyimpan hasil                                | Menerima event TugasDikumpulkan |
+| Modul Penilaian         | Memberi nilai, umpan balik, rekap nilai                                | IPenilaian                      |
+| Modul Audit             | Mencatat aktivitas penting secara permanen                             | ILog(aktor, aksi, objek, waktu) |
+| Repositori Data         | Adapter ke basis data pusat SPADA                                      | IData (DataGateway)             |
+| Repositori Berkas       | Adapter ke penyimpanan berkas                                          | IBerkas (FileStorage)           |
+
+**Langkah 6. Sketsa view dan keputusan desain**
+
+**Sketsa hasil iterasi**
+
+![Hasil Iterasi](../diagram/gambar
