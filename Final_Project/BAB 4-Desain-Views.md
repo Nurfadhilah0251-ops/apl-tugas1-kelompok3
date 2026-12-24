@@ -40,5 +40,11 @@ Saat berkas diunggah, Submission Service memvalidasi tenggat dan ukuran, menyimp
 **4.1.5 Class diagram**
 
 
+![Class Diagram](../diagram/gambar4.4.png)
+
+*Gambar 4.4 Class diagram domain   •   UC-02, UC-04, QA-02   •   Entitas utama dan relasinya; LogAudit mencatat pengumpulan dan penilaian.*
+
+**4.1.6 Component diagram**
+
 
 
