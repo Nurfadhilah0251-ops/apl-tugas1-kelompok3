@@ -70,10 +70,15 @@ Saat berkas diunggah, Submission Service memvalidasi tenggat dan ukuran, menyimp
 **4.1.9 Activity diagram**
 
 
-![Activity Diagram](../diagram/gambar
+![Activity Diagram](../diagram/gambar4.8.png)
 
 *Gambar 4.8 Activity diagram: unggah berkas tugas   •   QA-01, CON-02, QA-02   •   Tiga pemeriksaan (token dan peran, tenggat, ukuran) sebelum berkas disimpan.*
 
- 
+ **4.1.10 State machine diagram**
+
+
+ ![Machine Diagram](../diagram/
+
+ *Gambar 4.9 State machine diagram: status pengumpulan tugas   •   UC-02, UC-03, UC-04   •   Pengumpulan ditolak bila terlambat atau melebihi 25 MB; kegagalan berulang dipindah ke dead-letter queue (Perlu tinjauan).*
 
 
