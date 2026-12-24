@@ -11,3 +11,4 @@ Saat berkas diunggah, Submission Service memvalidasi tenggat dan ukuran, menyimp
 *Gambar 4.1 Diagram konteks Layanan Tugas   •   ASR-1, ASR-2, ASR-3   •   Aktor dan sistem eksternal: basis data pusat SPADA dan Cloud Object Storage.*
 
 **4.1.2 Gambar arsitektur perangkat lunak**
+
