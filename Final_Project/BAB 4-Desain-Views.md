@@ -54,6 +54,20 @@ Saat berkas diunggah, Submission Service memvalidasi tenggat dan ukuran, menyimp
 **4.1.7 Package diagram**
 
 
-![Package Diagram](..
+![Package Diagram](../diagram/gambar4.6.png)
+
+*Gambar 4.6 Package diagram   •   QA-03, CRN-01   •   Tiga lapis dengan ketergantungan hanya ke bawah; sesuai struktur modul kelompok.*
+
+**4.1 Representasi diagram (lanjutan)**
+
+**4.1.8 Sequence diagram**
+
+
+![Sequence Diagram](../diagram
+
+*Gambar 4.7 Sequence diagram: pengumpulan tugas hingga hasil kemiripan   •   QA-01, QA-02, UC-02, UC-03   •   Konfirmasi ke mahasiswa (langkah 10) terjadi sebelum pemeriksaan kemiripan selesai.*
+
+
+ 
 
 
